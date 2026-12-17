@@ -56,7 +56,7 @@ jobs:
           username: deploy
           key: ${{ secrets.VPS_SSH_KEY }}
           source: "docker-compose.yml,monitoring"
-          target: "/home/deploy/eventhub-v2"
+          target: "/srv/apps/eventhub-v2"
           overwrite: true
 
       - name: Deploy to VPS via SSH
@@ -66,8 +66,8 @@ jobs:
           username: deploy
           key: ${{ secrets.VPS_SSH_KEY }}
           script: |
-            mkdir -p /home/deploy/eventhub-v2
-            cd /home/deploy/eventhub-v2
+            mkdir -p /srv/apps/eventhub-v2
+            cd /srv/apps/eventhub-v2
 
             # Create .env file dynamically from a single GitHub Secret
             cat << 'EOF' > .env
